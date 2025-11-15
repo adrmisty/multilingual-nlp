@@ -1,0 +1,115 @@
+---------------------------------------------------------------------------------
+
+    - Adriana Rodríguez Flórez
+    - adrirflorez@gmail.com
+    - Course: NPFL120 Multilingual NLP
+    - Version: ÚFAL 24/25; March 2025 
+
+---------------------------------------------------------------------------------
+
+
+## TASK 1!!! (./hw2_1)
+
+For each language, I tried to choose the most "logically close" match in terms of linguistic similarity.
+Based on that, I downloaded the linguistic model from UD 2.5 (as I was using UDPipe 1.3 and didn't want anything crashing).
+Knowing what I knew from each language I decided to use:
+
+- Mandarin [Chinese] one for Cantonese, 
+- Mongolian for Buryat and
+- either Czech/Slovak/Polish for Sorbian. 
+
+Then I unfortunately found out that, while Buryat is considered a dialect of Mongolian,
+I could not really download any Mongolian UD model :_) so I resorted to Russian (the old- variety I downloaded) due to cyrillic use
+and the fact that probably so many years of being under Russian rule might have probably influenced it a bit, regardless of it being Turkic and Mongolic.
+While I did the tokenizing in both Czech and Polish for Sorbian, since their results were basically the same, I only evaluated on the PL one. This was
+merely out of a bit of laziness and easiness in the Python code for evaluation.
+
+You can see the tokenize.bat file, all the models/udpipe/input data are already downloaded and set on the respective
+subdirectories of this homework's directory in my repo. The .bat is just a batch script where I use the --tokenize
+command for UdPipe and then redirect the output results on the results/ directory.
+
+Evaluation is done from the tokenizer_eval.py file, which analyzes precision/recall/f1-score/difference in the number of items
+in the segmented sentences, with regards to the actual manually annotated and segmented sentences found in the .conllu files.
+These files I downloaded from the respective UD Github repos for Cantonese, Buryat and High Sorbian respectively.
+
+I basically chose 2 raw text sentences for the evaluation of each one of the languages' tokenization, for the sake of clarity of seeing the results
+directly and checking whether they are as expected (found in the ./data/conllu/ directory).
+
+
+| Language  | Tokenizer Lang | Precision | Recall | F1-Score | Token Difference |
+| --------- | -------------- | --------- | ------ | -------- | ---------------- |
+| Cantonese | Mandarin       | 0.71      | 0.82   | 0.88     |        12        |
+| Buryat    | Russian        | 0.72      | 0.57   | 0.88     |         3        |
+| Sorbian   | Polish         | 1.00      | 1.00   | 1.00     |         0        |
+
+
+For Sorbian, we see basically 1:1 correspondence in the tokenized sentences :-) I also 
+got the same results for Czech and Slovak in the initial runs of the tokenizing process.
+
+Now, for Cantonese, the low precision with regards to the super high recall indicates that 
+(while it detected most tokens correctly), it segmented more than needed and ended up with extra ones.
+
+This is the opposite for Buryat, it was "under-tokenized", and this is mainly because the Russian 
+tokenizer did not care to separate the punctuation symbols from the rest. So while in one we see that
+it separates too much (Mandarin), the other one separates too little (Russian). We can see that in the
+extreme difference in number of tokens as well, especifically for Chinese.
+Buuuuut in general I think I got a pretty good match :-)
+
+
+---------------------------------------------------------------------------------
+
+
+## TASK 2!!! (./hw2_2)
+
+I decided to do the Buryat one because I do not understand/can really differentiate Cantonese symbols,
+and I think Sorbian would be somewhat less interesting than something in another alphabet :D
+
+|
+|
+V
+
+You can do the training and accuracy evaluating process (directly with the --accuracy option for udpipe)
+with my train_tokenizer.bat file, which takes the bxr_bdt-ud-train.conllu file for training and then
+evaluates it against the test.conllu file. The resultign trained model can be found in bxr_bdt.udpipe,
+all in the same hw2_2 directory.
+
+The output after training for 100 epochs are as follows. Accuracy results are also re-directed on the
+evaluation_results.txt file. During training you can see that accuracy starts pretty big (already 90%+)
+and then quickly converges to 100%, around epoch 14. From then on it fluctuates between 99.99% and 100% :)
+When the test on the raw text data is done, I am happy to report that it correctly identifies punctuation
+and segments sentences appropriately (which was not done when using the Russian tokenizer on Buryat,
+it appended commas/periods to actual words and did not recognize them as different entities).
+So it gets pretty good precision/recall/f1 values for words, but what I do not understand is why tokenized
+words are so accurately retrieved but not sentences? When the raw text test shows the opposite (that it works
+just fine)? I have trained and re-trained several times, changing different settings for the tokenizer
+in its evaluation but it is just something I cannot seem to fix, no matter how well it might work on raw sentences.
+
+
+--------------
+Tokenizer words - system: 10007, gold: 10032, precision: 96.80%, recall: 96.56%, f1: 96.68%
+Tokenizer sentences - system: 1, gold: 908, precision: 0.00%, recall: 0.00%, f1: 0.00%
+Evaluation complete
+Testing tokenization on sample raw text (2 sentences)...
+Loading UDPipe model: done.
+# newdoc
+# newpar
+# sent_id = 1
+# text = Гэр хадын саана байна.
+1       Гэр     _       _       _       _       _       _       _       _
+2       хадын   _       _       _       _       _       _       _       _
+3       саана   _       _       _       _       _       _       _       _
+4       байна   _       _       _       _       _       _       _       SpaceAfter=No
+5       .       _       _       _       _       _       _       _       _
+
+# sent_id = 2
+# text = Тэрэ хүн архи тамхияа хаяжа үзэбэ.
+1       Тэрэ    _       _       _       _       _       _       _       _
+2       хүн     _       _       _       _       _       _       _       _
+3       архи    _       _       _       _       _       _       _       _
+4       тамхияа _       _       _       _       _       _       _       _
+5       хаяжа   _       _       _       _       _       _       _       _
+6       үзэбэ   _       _       _       _       _       _       _       SpaceAfter=No
+7       .       _       _       _       _       _       _       _       SpacesAfter=\s\r\n
+
+Tokenization test for Buryat complete-)
+--------------

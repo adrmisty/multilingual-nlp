@@ -1,0 +1,88 @@
+---------------------------------------------------------------------------------
+
+    - Adriana Rodríguez Flórez
+    - adrirflorez@gmail com
+    - Course: NPFL120 Multilingual NLP
+    - HW3: POS Harmonization
+    - Version: ÚFAL 24/25; March 2025 
+
+---------------------------------------------------------------------------------
+
+I decided to harmonize the English tagset because it is the one that to me seemed
+the most intuitive to go over (considering also it is the language that I think
+is the simplest/easiest to learn, and that we all speak very good English...).
+
+I basically did the mapping as you showed in the last practical (basically checking
+word starts, whether there are coinciding letters that I could assign to given POS, etc).
+My issue came with some of the POS (see my code, they are commented on the get_upos function).
+I did not know whether I should just hardcode them and get perfect accuracy (or even
+hardcode them in a dictionary as you can also see in my code, which is literally the first
+thing I did because the tagset was not too big and it is pretty straightforward). Because of these
+doubts, I went the easy way and just defaulted to "X" whenever my program could not find matching
+subword affixes that could give info about the potential UPOS.
+
+As I said, since English and doing the tagset conversion itself is pretty straightforward,
+accuracy was always (both UAS and LAS) 100%. I do not know whether this is actually the results
+we were supposed to get, or whether I did something terribly wrong and I did not get what UAS and
+LAS actually mean. Either way, when I change the X defaulting to the hardcoded UPOS tags, it is
+100% accuracy. When I default the other ones (some symbols and punctuation, cardinal numerals,
+auxiliaries and modals, interjections, or other particles), accuracy gets super low.
+
+
+----------------------------------------------------|
+UNIVERSAL POS (UPOS)                                |
+                                                    |
+Open class words	Closed class words	    Other   | 
+----------------    ------------------      -----   | 
+ADJ	                ADP	                    PUNCT   |
+ADV	                AUX	                    SYM     |
+INTJ	            CCONJ	                X       |
+NOUN	            DET	                            |
+PROPN	            NUM	                            |
+VERB	            PART	                        |
+PRON	                                            |
+SCONJ	                                            |
+----------------------------------------------------|
+
+----------------------------------------------------|
+ENGLISH TAGSET (PBT)                                |
+                                                    |
+Number  Tag     Description                         |
+------  ---     -----------                         |
+1 	    CC	    Coordinating conjunction            |
+2 	    CD	    Cardinal number                     |
+3 	    DT	    Determiner                          |
+4 	    EX	    Existential there                   |
+5 	    FW	    Foreign word                        |
+6 	    IN	    Preposition or sub. conjunction     |
+7 	    JJ	    Adjective                           |
+8 	    JJR	    Adjective, comparative              |
+9 	    JJS	    Adjective, superlative              |
+10 	    LS	    List item marker                    |
+11 	    MD	    Modal                               |
+12 	    NN	    Noun, singular or mass              |
+13 	    NNS	    Noun, plural                        |
+14 	    NNP	    Proper noun, singular               |
+15 	    NNPS	Proper noun, plural                 |
+16 	    PDT	    Predeterminer                       |
+17 	    POS 	Possessive ending                   |
+18 	    PRP	    Personal pronoun                    |
+19 	    PRP$	Possessive pronoun                  |
+20 	    RB	    Adverb                              |
+21 	    RBR	    Adverb, comparative                 |
+22 	    RBS	    Adverb, superlative                 |
+23 	    RP	    Particle                            |
+24  	SYM	    Symbol                              |
+25 	    TO	    to                                  |
+26 	    UH	    Interjection                        |
+27 	    VB	    Verb, base form                     |
+28 	    VBD	    Verb, past tense                    |
+29 	    VBG	    Verb, gerund, present participle    |
+30 	    VBN	    Verb, past participle               |
+31 	    VBP	    Verb, non-3rd person sg. present    |
+32 	    VBZ	    Verb, 3rd person sg. present        |
+33 	    WDT	    Wh-determiner                       |
+34 	    WP	    Wh-pronoun                          |
+35 	    WP$	    Possessive wh-pronoun               |
+36 	    WRB	    Wh-adverb                           |
+----------------------------------------------------|

@@ -1,0 +1,46 @@
+PS C:\Users\adria\Desktop\ÚFAL\Summer '25\NPFL120 - Multilingual NLP\npfl120\hw5> python .\delex_parsing.py
+💭 (POS.1) Tagging source [es] and target [pt] files...
+
+💭 (POS.2) FastAligning...
+
+💭 (POS.3) Projecting...
+✅ Projected POS tags saved to ./results/projected_es-pt.conllu.
+ 
+💭 (POS.4) Evaluating...
+> Evaluated 1581312 tokens. Correct: 173370
+> Accuracy [es-pt]: 10.96%
+
+💭 (PAR.1) Training delexicalized parser in [es]...
+⚙️ Training UDPipe parser: delexicalized...
+Loading training data: done.
+Training the UDPipe model.
+Parser transition options: system=projective, oracle=dynamic, structured_interval=8, single_root=1
+Parser uses lemmas/upos/xpos/feats: from gold data
+Parser embeddings options: upostag=20, feats=0, xpostag=0, form=50, lemma=0, deprel=20
+  form mincount=2, precomputed form embeddings=none
+  lemma mincount=2, precomputed lemma embeddings=none
+Parser network options: iterations=10, hidden_layer=200, batch_size=10,
+  learning_rate=0.0200, learning_rate_final=0.0010, l2=0.5000, early_stopping=0
+Initialized 'universal_tag' embedding with 0,16 words and 0.0%,100.0% coverage.
+Initialized 'form' embedding with 0,222 words and 0.0%,63.1% coverage.
+Initialized 'deprel' embedding with 0,31 words and 0.0%,100.0% coverage.
+Iteration 1: training logprob -7.0870e+03
+Iteration 2: training logprob -6.6840e+03
+Iteration 3: training logprob -4.9797e+03
+Iteration 4: training logprob -3.8143e+03
+Iteration 5: training logprob -3.5368e+03
+Iteration 6: training logprob -2.8923e+03
+Iteration 7: training logprob -2.9317e+03
+Iteration 8: training logprob -2.9783e+03
+Iteration 9: training logprob -3.4422e+03
+Iteration 10: training logprob -3.8983e+03
+The trained UDPipe model was saved.
+✅ Parser trained and saved to ./results/es-pt.parsed.conllu.
+
+💭 (PAR.2) Parsing [pt] file with [es] parser...
+🔍 Parsing with UDPipe model ./results/es-pt.parsed.conllu...
+Loading UDPipe model: done.
+✅ Parsed output saved to ./results/es-pt.delex.parser.udpipe.
+
+💭 (4) Evaluating accuracy (UAS/LAS)...
+📊 UAS: 0.00%, LAS: 0.00% (0/0)

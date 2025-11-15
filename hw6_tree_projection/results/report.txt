@@ -1,0 +1,119 @@
+ ---------------------------------------------------------------------------------
+
+    - Adriana Rodríguez Flórez
+    - adrirflorez@gmail.com
+    - Course: NPFL120 Multilingual NLP
+    - Version: ÚFAL 24/25; April 2025 
+
+---------------------------------------------------------------------------------
+
+ 
+ See here the results of the first version of my code (V1). 
+ Basically, we can see:
+ - That I am effectively establishing only 1 root per tree.
+    (fix_tree_roots is the function in which I am doing it,
+    keep reading for my issues with this function
+    and my inability to correctly establish the root in the case
+    of subordinate/compound sentences).
+ - That I am avoiding cycles
+    and as fallback, I am setting the pointer ID to 0 to avoid them
+ - That I am effectively projecting POS of many dependencies
+    > if you see the respective proj_ files, they even look like they make sense,
+    unlike my previous POS tagging task. however of course this is not
+    perfect and many of them are shifted or not quite what they should be
+
+However,
+ - Accuracy is so/so (again -- very low, but I honestly do not know what accuracy
+    values we are expecting? also note that the heuristics I am using are very simple)
+    this might be due to the fact that I am basically guessing for a good chunk
+    of the tokens (around 5/6k per tree projection execution),
+    which is an awful lot
+
+    also, the heuristics I used are not the absolute best
+    ####
+                    # TODO guess deprels somehow?
+                if not projected:
+                    # do this with the UPOS
+                    #apply for noun, verb and deprel
+                    upos = target_token[UPOS]
+                    if upos == "NOUN":
+                        target_token[DEPREL] = "nsubj"
+                    elif upos == "VERB":
+                        target_token[DEPREL] = "root"
+                    elif upos == "ADJ":
+                        target_token[DEPREL] = "amod"
+                    else:
+                        target_token[DEPREL] = "dep"
+    ####
+
+ - Also, that I needed to readjust and ensure that root was only 1 per sentence
+ in most of the sentences (roughly the same number as that of dependencies 
+ that I had to guess)
+ - My root establishment automatically established the first element as the tree, which made no sense.
+
+ 
+ ----------  V1
+> Projecting tree: en → it
+> Tree projection finished!
+# projected_pos: 9785
+# guessed_deprels: 5139
+# tree_roots: 5355
+# cycles_avoided: 776
+
+> Evaluating tree accuracy: {en → it}
+0.22011041341818027
+ ---------- 
+> Projecting tree: es → it
+> Tree projection finished!
+# guessed_deprels: 5296
+# projected_pos: 10479
+# tree_roots: 5596
+# cycles_avoided: 884
+> Evaluating tree accuracy: {es → it}
+0.26427578069029456
+ ----------
+
+
+About V2 ("improved" deprel guessing heuristics):
+Then, when I improved the heuristics for guessing deprel + correctly established the root of the trees
+(see it in my code), this sort of improved accuracy (BUT NOT THAT MUCH). 
+I just fixed that the roots were either set
+to being the main verb of the sentence, and otherwise as fallback set the first element:
+Also let's just take into account that many of these sentences have subordinate clauses
+(and a lot of verbs in there, so to simplify it I am choosing the first one). So,
+even though I am choosing a verb, it is generally not the one that should be set as a root.
+
+Note that in this run I also project/guess the same number of tokens.
+
+> Evaluating tree accuracy: {en → it}
+0.22284967760967592
+(not that much of a difference, I know..)
+> Evaluating tree accuracy: {es → it}
+0.26933288381305576
+
+At least, if I project from Spanish to Spanish, accuracy is pretty good (should it be perfect?):
+I only need to guess for 450 out of 22k tokens, and tree accuracy is almost 90%.
+ ---------- 
+> Projecting tree: es → es
+> Tree projection finished!
+# projected_pos: 21683
+# guessed_deprels: 450
+# cycles_avoided: 132
+> Evaluating tree accuracy: {es → es}
+0.8976682269077167
+
+And when I try with more closely related languages, I find relatively better accuracy evaluation results!
+Still, I have to guess for 4k out of 11k, but a third of POS projections are okay-ish.
+ ---------- 
+> Projecting tree: es → pt
+> Tree projection finished!
+# guessed_deprels: 4897
+# projected_pos: 11443
+# cycles_avoided: 777 
+> Evaluating tree accuracy: {es → pt}
+0.34205007489835226
+
+This accuracy is a lot better than the one I got from my FastAlign code (w.r.t. 50k sentences analyzed):
+> Evaluated 1581312 tokens. Correct: 173370
+> Accuracy [es-pt]: 10.96%
+

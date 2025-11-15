@@ -1,0 +1,40 @@
+My first version of the code yielded the following accuracy (after fixing my issues with having
+downloaded Europarl data that was not parallel, and some issues with my code because apparently
+I was trying to use FastAlign on the wrong files rather than on the tokenized and tagged ones):
+
+💭 (5) Evaluating accuracy...
+
+> Evaluated 145824 tokens. Correct: 22412
+> Accuracy [es-el]: 15.37%
+
+And yeah, as you can see some of them are correct but some are not:
+0,0	Επαvάληψη	NOUN
+0,1	της	DET
+0,2	συvσδoυ	NOUN
+0,3	Κηρύσσω	NOUN
+0,4	την	ADP
+0,5	επανάληψη	PROPN
+0,6	της	DET
+0,7	συνόδου	NOUN
+0,8	του	DET
+0,9	Ευρωπαϊκού	ADP
+0,10	Κοινοβουλίου	PROPN
+
+
+Question: how do I improve this???
+
+---------
+
+
+I tried to maybe improve accuracy by performing FastAlign both ways, forward and reverse,
+and applying some heuristics to ignore for example punctuation signs and solely focus on
+meaningful words and their respective tags, but:
+
+💭 (5) Evaluating accuracy...
+
+> Evaluated 145824 tokens. Correct: 16250
+> Accuracy [es-el]: 11.14%
+
+Any any small change I made on my code either downgraded accuracy to 10% or kept it around 11%.
+Also, implementing a confidence threshold to apply in the majority voting for the projection
+of the tags also prevented me from re-achieving the previous 15.37% accuracy.

@@ -1,0 +1,32 @@
+# newpar id = p1
+# sent_id = p1s1
+# text = Wšě nastawki w tutym kapitlu maja markěrowanje přez předłohu {{Ekscelentny}}.
+1	Wšě	wšě	DET	_	Case=Nom|Number=Plur|PronType=Tot	2	det	_	_
+2	nastawki	nastawk	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	6	nsubj	_	_
+3	w	w	ADP	_	_	5	case	_	_
+4	tutym	tutón	DET	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing|PronType=Dem	5	det	_	_
+5	kapitlu	kapitl	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	6	obl	_	_
+6	maja	měć	VERB	_	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+7	markěrowanje	markěrowanje	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	6	obj	_	_
+8	přez	přez	ADP	_	_	9	case	_	_
+9	předłohu	předłoha	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	7	nmod	_	_
+10	{	{	PUNCT	_	_	12	punct	_	SpaceAfter=No
+11	{	{	PUNCT	_	_	12	punct	_	SpaceAfter=No
+12	Ekscelentny	ekscelentny	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	9	nmod	_	SpaceAfter=No
+13	}	}	PUNCT	_	_	12	punct	_	SpaceAfter=No
+14	}	}	PUNCT	_	_	12	punct	_	SpaceAfter=No
+15	.	.	PUNCT	_	_	6	punct	_	_
+
+# newpar id = p2
+# sent_id = p2s1
+# text = Biologija je wědomostny wobłuk, kotryž analyzuje žiwy swět.
+1	Biologija	biologija	NOUN	_	Case=Nom|Gender=Fem|Number=Sing	4	nsubj	_	_
+2	je	być	AUX	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	cop	_	_
+3	wědomostny	wědomostny	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	4	amod	_	_
+4	wobłuk	wobłuk	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	SpaceAfter=No
+5	,	,	PUNCT	_	_	7	punct	_	_
+6	kotryž	kotryž	DET	_	Case=Nom|Gender=Masc|Number=Sing|PronType=Rel	7	nsubj	_	_
+7	analyzuje	analyzować	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	4	acl	_	_
+8	žiwy	žiwy	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	swět	swět	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	7	obj	_	SpaceAfter=No
+10	.	.	PUNCT	_	_	4	punct	_	_

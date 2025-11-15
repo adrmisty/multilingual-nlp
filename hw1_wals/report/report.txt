@@ -1,0 +1,77 @@
+---------------------------------------------------------------------------------
+
+    - Adriana Rodríguez Flórez
+    - adrirflorez@gmail.com
+    - Course: NPFL120 Multilingual NLP
+    - Version: ÚFAL 24/25; February 2025 
+
+---------------------------------------------------------------------------------
+
+
+As you can see, in my solution you can find 3 files!
+    - wals_data.py, with common WALS data processing functions (loading, find and computation of a global pairwise similarity matrix
+    based on cosine similarities)
+    - wals_tasks.py, with my solutions for tasks 1-3 in assignment 1
+    + extra:
+        - wals_tree.py, which is an assignment I submitted for a previous course (NPFL100, variability of languages) in which I processed
+        WALS feature data to try and induce a genealogical tree for sets of languages. just figured i'd add it as well :-) you can find my
+        report, explanation and resulting figures in the report/tree directory.
+
+
+---------------------------------------------------------------------------------
+
+I believe the approach to my solution is pretty straightforward, I basically process all feature data and
+compute the respective cosine similarities/distances between languages, and filtered when needed (for language code,
+genus or globally with no filtering whatsoever). My code is pretty well-documented I believe, so there should not
+be any issue with understanding what I am doing and how!
+
+I would say that the main issue (With regards to task 1, computing the top-k languages that are most similar to a
+given language code) comes from WALS itself, due to lack of some data or, in the case of existence of data,
+lack of its quality. Otherwise, how can we explain the following result? I would have never thought that Spanish is super similar to Russian or
+Mandarin, rather than to any other Romance language, but... My code says otherwise.
+
+> python .\wals_tasks.py spa Romance
+
+        > Most similar language to: [spa]
+        [('eng', 'English', 0.9121033572875945), ('rus', 'Russian', 0.8706032977652082), ('mnd', 'Mandarin', 0.8237017566063343), ('ndy', 'Ndyuka', 0.8004709626069886), ('yor', 'Yoruba', 0.7988733129145794)]
+
+However, I got pretty cool results too! Maybe the hypothesis that Basque is related to Georgian comes from WALS all along, 
+and it's "cool" to see how much French colonialism really influenced Egyptian Arabic:
+
+        > Most similar language to: [bsq]
+        [('geo', 'Georgian', 0.8450419091308259), ('ain', 'Ainu', 0.8398295759591299), ('hin', 'Hindi', 0.8286372083849547), ('ala', 'Alamblak', 0.8156659134746871), ('kor', 'Korean', 0.7982022920019647)]
+
+        > Most similar language to: [aeg]
+        [('zul', 'Zulu', 0.8659711664652434), ('fre', 'French', 0.8482939777658569), ('hau', 'Hausa', 0.8420033233686443), ('cop', 'Coptic', 0.8137343045046168), ('gua', 'Guaraní', 0.8130705668373559)]
+
+Other than that, in the case of genus centroid, or weirdest language, I think it works pretty alright! It hit the jackpot for all of the genera I tried,´
+and it always retrieved the same "weirdo" language:
+
+        > Weirdest language globally: 
+        ('klv', 'Kilivila')
+
+        --
+
+        > Centroid of genus: Romance
+        ('ifi', 'Italian (Fiorentino)')
+
+        > Weirdest language in genus: Romance
+        ('fre', 'French')
+
+        > Centroid of genus: Slavic
+        ('ksu', 'Kashubian')
+
+        > Weirdest language in genus: Slavic
+        ('rus', 'Russian')
+
+        > Centroid of genus: Turkic
+        ('cly', 'Chulym')
+
+        > Weirdest language in genus: Turkic
+        ('tur', 'Turkish')
+
+        > Centroid of genus: Semitic
+        ('hrr', 'Harari')
+
+        > Weirdest language in genus: Semitic
+        ('aeg', 'Arabic (Egyptian)')
